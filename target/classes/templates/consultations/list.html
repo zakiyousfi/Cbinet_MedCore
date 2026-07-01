@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/><title>Consultations — Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}" class="active">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div th:if="${succes}" class="alert alert-succes" th:text="${succes}"></div>
+
+  <div class="page-header">
+    <h1>Consultations</h1>
+    <a class="btn btn-primary" th:href="@{/consultations/nouvelle}">+ Nouvelle consultation</a>
+  </div>
+
+  <div class="card">
+    <div th:if="${consultations.isEmpty()}" style="text-align:center;padding:2rem;color:var(--text-muted)">
+      Aucune consultation enregistrée.
+    </div>
+    <div class="table-wrap" th:unless="${consultations.isEmpty()}">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Patient</th><th>Médecin</th><th>Diagnostic</th><th>Ordonnance</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="c : ${consultations}">
+            <td th:text="${#temporals.format(c.dateHeure,'dd/MM/yyyy HH:mm')}"></td>
+            <td><a th:href="@{/patients/{id}(id=${c.rendezVous.patient.id})}"
+                   th:text="${c.rendezVous.patient.nomComplet}"></a></td>
+            <td th:text="'Dr. ' + ${c.rendezVous.medecin.nomComplet}"></td>
+            <td th:text="${#strings.abbreviate(c.diagnostic, 50)}"></td>
+            <td>
+              <span th:if="${c.ordonnance != null}" class="badge badge-green">Émise</span>
+              <a th:unless="${c.ordonnance != null}" class="btn btn-outline btn-sm"
+                 th:href="@{/consultations/{id}/ordonnance(id=${c.id})}">+ Ordonnance</a>
+            </td>
+            <td><a class="btn btn-ghost btn-sm" th:href="@{/consultations/{id}(id=${c.id})}">Voir</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

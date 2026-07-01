@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/><title>Médecins — Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}" class="active">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div th:if="${succes}" class="alert alert-succes" th:text="${succes}"></div>
+
+  <div class="page-header">
+    <h1>Médecins</h1>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <a class="btn btn-primary" th:href="@{/medecins/nouveau}">+ Nouveau médecin</a>
+      <a class="btn btn-outline" th:href="@{/medecins/nouveau-remplacant}">+ Médecin remplaçant</a>
+    </div>
+  </div>
+
+  <form class="search-bar" method="get" th:action="@{/medecins}">
+    <input type="text" name="recherche" placeholder="Rechercher par nom…" th:value="${recherche}"/>
+    <select name="specialite">
+      <option value="">— Toutes spécialités —</option>
+      <option th:each="sp : ${specialites}"
+              th:value="${sp.name()}"
+              th:text="${sp.libelle}"
+              th:selected="${sp == specialite}"></option>
+    </select>
+    <button class="btn btn-ghost" type="submit">Filtrer</button>
+    <a class="btn btn-ghost" th:href="@{/medecins}">Réinitialiser</a>
+  </form>
+
+  <div class="card">
+    <div th:if="${medecins.isEmpty()}" style="text-align:center;padding:2rem;color:var(--text-muted)">
+      Aucun médecin trouvé.
+    </div>
+    <div class="table-wrap" th:unless="${medecins.isEmpty()}">
+      <table>
+        <thead>
+          <tr><th>Nom complet</th><th>Spécialité</th><th>N° Ordre</th><th>Téléphone</th><th>Type</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="m : ${medecins}">
+            <td style="font-weight:500" th:text="'Dr. ' + ${m.nomComplet}"></td>
+            <td><span class="badge badge-blue" th:text="${m.specialite.libelle}"></span></td>
+            <td><code th:text="${m.numeroOrdre}"></code></td>
+            <td th:text="${m.telephone ?: '—'}"></td>
+            <td>
+              <span class="badge"
+                    th:classappend="${m.role == 'Médecin Remplaçant'} ? 'badge-amber' : 'badge-green'"
+                    th:text="${m.role}"></span>
+            </td>
+            <td>
+              <a class="btn btn-ghost btn-sm" th:href="@{/medecins/{id}/agenda(id=${m.id})}">Agenda</a>
+              <a class="btn btn-ghost btn-sm" th:href="@{/medecins/{id}/edit(id=${m.id})}">Modifier</a>
+              <form th:action="@{/medecins/{id}/supprimer(id=${m.id})}" method="post"
+                    style="display:inline" onsubmit="return confirm('Supprimer ce médecin ?')">
+                <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

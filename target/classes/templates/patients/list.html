@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/><title>Patients — Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}" class="active">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div th:if="${succes}" class="alert alert-succes" th:text="${succes}"></div>
+
+  <div class="page-header">
+    <h1>Patients</h1>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <a class="btn btn-primary"  th:href="@{/patients/nouveau}">+ Nouveau patient</a>
+      <a class="btn btn-outline"  th:href="@{/patients/nouveau-chronique}">+ Patient chronique</a>
+    </div>
+  </div>
+
+  <form class="search-bar" method="get" th:action="@{/patients}">
+    <input type="text" name="recherche" placeholder="Rechercher par nom / prénom…"
+           th:value="${recherche}"/>
+    <input type="text" name="pathologie" placeholder="Filtrer par pathologie…"
+           th:value="${pathologie}"/>
+    <button class="btn btn-ghost" type="submit">Rechercher</button>
+    <a class="btn btn-ghost" th:href="@{/patients}">Réinitialiser</a>
+  </form>
+
+  <div class="card">
+    <div th:if="${patients.isEmpty()}" style="text-align:center;padding:2rem;color:var(--text-muted)">
+      Aucun patient trouvé.
+    </div>
+    <div class="table-wrap" th:unless="${patients.isEmpty()}">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom complet</th><th>Âge</th><th>Téléphone</th>
+            <th>N° Sécu</th><th>Pathologie</th><th>Type</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${patients}">
+            <td>
+              <a th:href="@{/patients/{id}(id=${p.id})}"
+                 style="font-weight:500" th:text="${p.nomComplet}">Nom</a>
+            </td>
+            <td th:text="${p.age + ' ans'}">0</td>
+            <td th:text="${p.telephone}">-</td>
+            <td><code th:text="${p.numeroSecu}">-</code></td>
+            <td>
+              <span th:if="${p.dossier != null and p.dossier.pathologie != null}"
+                    class="badge badge-amber" th:text="${p.dossier.pathologie}"></span>
+              <span th:unless="${p.dossier != null and p.dossier.pathologie != null}"
+                    style="color:var(--text-muted)">—</span>
+            </td>
+            <td>
+              <span class="badge"
+                    th:classappend="${p.role == 'Patient Chronique'} ? 'badge-purple' : 'badge-blue'"
+                    th:text="${p.role}"></span>
+            </td>
+            <td>
+              <a class="btn btn-ghost btn-sm" th:href="@{/patients/{id}(id=${p.id})}">Voir</a>
+              <a class="btn btn-ghost btn-sm" th:href="@{/patients/{id}/dossier(id=${p.id})}">Dossier</a>
+              <a class="btn btn-ghost btn-sm" th:href="@{/patients/{id}/edit(id=${p.id})}">Modifier</a>
+              <form th:action="@{/patients/{id}/supprimer(id=${p.id})}" method="post"
+                    style="display:inline"
+                    onsubmit="return confirm('Supprimer ce patient ?')">
+                <input type="hidden" name="_method" value="post"/>
+                <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Ordonnance — Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}" class="active">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="page-header">
+    <h1>Ordonnance médicale</h1>
+    <div style="display:flex;gap:.5rem">
+      <button class="btn btn-primary" onclick="window.print()">Imprimer</button>
+      <a class="btn btn-ghost" th:href="@{/patients/{id}(id=${ordonnance.patient.id})}">Retour patient</a>
+    </div>
+  </div>
+
+  <div class="ordonnance-box">
+    <h2>ORDONNANCE MÉDICALE</h2>
+    <div class="detail-grid" style="margin-bottom:1.25rem">
+      <div class="detail-item">
+        <div class="label">Référence</div>
+        <div class="value"><code th:text="${ordonnance.id}"></code></div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Date</div>
+        <div class="value" th:text="${#temporals.format(ordonnance.datePrescription,'dd/MM/yyyy')}"></div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Patient</div>
+        <div class="value" th:text="${ordonnance.patient.nomComplet}"></div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Médecin</div>
+        <div class="value" th:text="'Dr. ' + ${ordonnance.medecin.nomComplet} + ' — ' + ${ordonnance.medecin.specialite.libelle}"></div>
+      </div>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0"/>
+    <div style="font-weight:600;margin-bottom:.75rem">Médicaments prescrits :</div>
+    <ol class="ordonnance-meds">
+      <li th:each="m : ${ordonnance.medicaments}" th:text="${m}"></li>
+    </ol>
+    <div th:if="${ordonnance.instructions}" style="margin-top:1rem">
+      <div style="font-weight:600;margin-bottom:.4rem">Instructions :</div>
+      <p th:text="${ordonnance.instructions}" style="font-size:.9rem;color:var(--text-muted)"></p>
+    </div>
+    <div class="ordonnance-footer">
+      <div>Signature du médecin :</div>
+      <div style="height:60px;border-bottom:1px solid var(--border);margin-top:.5rem"></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

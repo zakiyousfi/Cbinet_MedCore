@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${cabinetNom} + ' — Tableau de bord'">Cabinet Médical Master Zakataka</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}" th:text="${cabinetNom}">Cabinet Médical</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="page-header">
+    <h1 th:text="'Bienvenue — ' + ${cabinetNom}">Tableau de bord</h1>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num" th:text="${totalPatients}">0</div>
+      <div class="stat-label">Patients enregistrés</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" th:text="${totalMedecins}">0</div>
+      <div class="stat-label">Médecins</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" th:text="${totalConsultations}">0</div>
+      <div class="stat-label">Consultations</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" th:text="${totalAttente}">0</div>
+      <div class="stat-label">En liste d'attente</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Patients</span></div>
+      <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">Gérer les dossiers patients, pathologies et historique médical.</p>
+      <a class="btn btn-primary" th:href="@{/patients}">Voir les patients</a>
+      <a class="btn btn-outline" th:href="@{/patients/nouveau}" style="margin-left:.5rem">Nouveau patient</a>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Médecins</span></div>
+      <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">Gérer les médecins et leurs spécialités.</p>
+      <a class="btn btn-primary" th:href="@{/medecins}">Voir les médecins</a>
+      <a class="btn btn-outline" th:href="@{/medecins/nouveau}" style="margin-left:.5rem">Nouveau médecin</a>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Agenda</span></div>
+      <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">Planifier les rendez-vous et gérer la liste d'attente.</p>
+      <a class="btn btn-primary" th:href="@{/agenda}">Voir l'agenda</a>
+      <a class="btn btn-outline" th:href="@{/agenda/nouveau}" style="margin-left:.5rem">Nouveau RDV</a>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Consultations</span></div>
+      <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1rem">Enregistrer les consultations et émettre des ordonnances.</p>
+      <a class="btn btn-primary" th:href="@{/consultations}">Voir les consultations</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

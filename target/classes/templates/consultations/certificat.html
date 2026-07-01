@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Certificat d'Absence Médicale</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 1rem; margin-bottom: 2rem; }
+    .logo { font-size: 1.5rem; font-weight: bold; }
+    .content { line-height: 1.6; }
+    .signature { margin-top: 4rem; display: flex; justify-content: space-between; }
+    .doctor { text-align: right; }
+    .qr { width: 80px; height: 80px; border: 1px solid #000; }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">Cabinet MedCore</div>
+    <div>Clinique Batata - Tunis</div>
+  </div>
+
+  <div class="content">
+    <p><strong>CERTIFICAT MÉDICAL D'ARRÊT DE TRAVAIL</strong></p>
+    
+    <p>Je soussigné, Dr. <span th:text="${medecin.nomComplet}"></span>, 
+    spécialité <span th:text="${medecin.specialite.libelle}"></span>,</p>
+    
+    <p>Certifie avoir examiné le <span th:text="${#temporals.format(consultation.dateHeure, 'dd/MM/yyyy')}"></span>
+    M./Mme. <span th:text="${patient.nom} + ' ' + ${patient.prenom}"></span>,
+    né(e) le <span th:text="${#temporals.format(patient.dateNaissance, 'dd/MM/yyyy')}"></span>.</p>
+    
+    <p><strong>Motif:</strong> <span th:text="${consultation.diagnostic}"></span></p>
+    
+    <p><strong>Arrêt de travail du <span th:text="${#temporals.format(consultation.dateHeure, 'dd/MM/yyyy')}"></span> 
+    au <span th:text="${#temporals.format(consultation.dateHeure.plusDays(7), 'dd/MM/yyyy')}"></span> inclus 
+    (7 jours).</p>
+    
+<p>Fait à Tunis, le <span th:text="${#temporals.format(today, 'dd/MM/yyyy')}"></span></p>
+  </div>
+
+  <div class="signature">
+    <div class="qr">QR Code</div>
+    <div class="doctor">
+      <p>Dr. <span th:text="${medecin.nomComplet}"></span></p>
+      <p><span th:text="${medecin.specialite.libelle}"></span></p>
+    </div>
+  </div>
+
+  <script>window.print();</script>
+</body>
+</html>
+

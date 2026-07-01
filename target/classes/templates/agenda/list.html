@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/><title>Agenda — Cabinet MedCore</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}" class="active">Agenda</a>
+    <a th:href="@{/consultations}">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div th:if="${succes}" class="alert alert-succes" th:text="${succes}"></div>
+  <div th:if="${info}"   class="alert alert-info"   th:text="${info}"></div>
+
+  <div class="page-header">
+    <h1>Agenda &amp; Rendez-vous</h1>
+    <a class="btn btn-primary" th:href="@{/agenda/nouveau}">+ Nouveau RDV</a>
+  </div>
+
+  <!-- Liste d'attente -->
+  <div class="card" th:if="${not #lists.isEmpty(listeAttente)}">
+    <div class="card-header">
+      <span class="card-title">Liste d'attente</span>
+      <span class="badge badge-amber" th:text="${#lists.size(listeAttente)} + ' en attente'"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Patient</th><th>Médecin</th><th>Créneau souhaité</th><th>Motif</th><th>Priorité</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${listeAttente}">
+            <td><a th:href="@{/patients/{id}(id=${r.patient.id})}" th:text="${r.patient.nomComplet}"></a></td>
+            <td th:text="'Dr. ' + ${r.medecin.nomComplet}"></td>
+            <td th:text="${#temporals.format(r.dateHeure,'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${r.motif}"></td>
+            <td><span class="badge badge-amber" th:text="${r.priorite}"></span></td>
+            <td>
+              <form th:action="@{/agenda/{id}/confirmer(id=${r.id})}" method="post" style="display:inline">
+                <button class="btn btn-success btn-sm" type="submit">Confirmer</button>
+              </form>
+              <form th:action="@{/agenda/{id}/annuler(id=${r.id})}" method="post" style="display:inline">
+                <button class="btn btn-danger btn-sm" type="submit">Annuler</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tous les RDV -->
+  <div class="card">
+    <div class="card-header"><span class="card-title">Tous les rendez-vous</span></div>
+    <div th:if="${rdvs.isEmpty()}" style="text-align:center;padding:2rem;color:var(--text-muted)">
+      Aucun rendez-vous enregistré.
+    </div>
+    <div class="table-wrap" th:unless="${rdvs.isEmpty()}">
+      <table>
+        <thead><tr><th>Date / Heure</th><th>Patient</th><th>Médecin</th><th>Motif</th><th>Priorité</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${rdvs}">
+            <td th:text="${#temporals.format(r.dateHeure,'dd/MM/yyyy HH:mm')}"></td>
+            <td><a th:href="@{/patients/{id}(id=${r.patient.id})}" th:text="${r.patient.nomComplet}"></a></td>
+            <td th:text="'Dr. ' + ${r.medecin.nomComplet}"></td>
+            <td th:text="${r.motif}"></td>
+            <td th:text="${r.priorite}"></td>
+            <td>
+              <span class="badge"
+th:classappend="${r.statut == 'CONFIRME'} ? 'badge-green' :
+(${r.statut == 'ANNULE'} ? 'badge-red' :
+(${r.statut == 'TERMINE'} ? 'badge-gray' : 'badge-amber'))"
+th:text="${r.statutEnum.libelle}"></span>
+
+            </td>
+            <td>
+              <span th:if="${r.statut == 'CONFIRME'}">
+                <a class="btn btn-outline btn-sm"
+                   th:href="@{/consultations/nouvelle(rdvId=${r.id})}">Consultation</a>
+                <form th:action="@{/agenda/{id}/annuler(id=${r.id})}" method="post" style="display:inline">
+                  <button class="btn btn-danger btn-sm" type="submit">Annuler</button>
+                </form>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

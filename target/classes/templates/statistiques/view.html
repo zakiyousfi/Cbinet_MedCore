@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Statistiques — Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}">Consultations</a>
+    <a th:href="@{/statistiques}" class="active">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="page-header"><h1>Statistiques du cabinet</h1></div>
+
+  <!-- KPIs -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num" th:text="${totalPatients}">0</div>
+      <div class="stat-label">Patients</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" th:text="${totalMedecins}">0</div>
+      <div class="stat-label">Médecins</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" th:text="${totalConsultations}">0</div>
+      <div class="stat-label">Consultations</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" th:text="${#numbers.formatDecimal(ageMoyen,1,1)}">0.0</div>
+      <div class="stat-label">Âge moyen (ans)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" th:text="${totalAttente}">0</div>
+      <div class="stat-label">En liste d'attente</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem">
+
+    <!-- Top pathologies (LinkedHashMap) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Top pathologies</span>
+        <span class="badge badge-gray" style="font-size:.72rem">LinkedHashMap</span>
+      </div>
+      <div th:if="${topPathologies.isEmpty()}" style="color:var(--text-muted);font-size:.9rem">Aucune donnée.</div>
+      <div th:unless="${topPathologies.isEmpty()}">
+        <div th:each="entry : ${topPathologies}"
+             style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)">
+          <span th:text="${entry.key}" style="font-size:.9rem"></span>
+          <span class="badge badge-amber" th:text="${entry.value} + ' patient(s)'"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Groupes sanguins (HashMap) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Groupes sanguins</span>
+        <span class="badge badge-gray" style="font-size:.72rem">HashMap</span>
+      </div>
+      <div th:if="${groupesSanguins.isEmpty()}" style="color:var(--text-muted);font-size:.9rem">Aucune donnée.</div>
+      <div th:unless="${groupesSanguins.isEmpty()}">
+        <div th:each="entry : ${groupesSanguins}"
+             style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)">
+          <span style="font-weight:600;font-size:1rem" th:text="${entry.key}"></span>
+          <span class="badge badge-red" th:text="${entry.value} + ' patient(s)'"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consultations par médecin (LinkedHashMap) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Consultations par médecin</span>
+        <span class="badge badge-gray" style="font-size:.72rem">LinkedHashMap</span>
+      </div>
+      <div th:if="${consultationsParMed.isEmpty()}" style="color:var(--text-muted);font-size:.9rem">Aucune donnée.</div>
+      <div th:unless="${consultationsParMed.isEmpty()}">
+        <div th:each="entry : ${consultationsParMed}"
+             style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)">
+          <span th:text="${entry.key}" style="font-size:.9rem"></span>
+          <span class="badge badge-blue" th:text="${entry.value}"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Médecins par spécialité (TreeMap — trié alphabétiquement) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Médecins par spécialité</span>
+        <span class="badge badge-gray" style="font-size:.72rem">TreeMap (trié)</span>
+      </div>
+      <div th:if="${medecinsParSpec.isEmpty()}" style="color:var(--text-muted);font-size:.9rem">Aucune donnée.</div>
+      <div th:unless="${medecinsParSpec.isEmpty()}">
+        <div th:each="entry : ${medecinsParSpec}"
+             style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)">
+          <span th:text="${entry.key.libelle}" style="font-size:.9rem"></span>
+          <span class="badge badge-purple" th:text="${entry.value} + ' médecin(s)'"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charge de travail (Comparator tri décroissant) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Charge de travail</span>
+        <span class="badge badge-gray" style="font-size:.72rem">Comparator.comparing</span>
+      </div>
+      <div th:if="${chargesTravail.isEmpty()}" style="color:var(--text-muted);font-size:.9rem">Aucune donnée.</div>
+      <div th:unless="${chargesTravail.isEmpty()}">
+        <div th:each="entry : ${chargesTravail}"
+             style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)">
+          <span th:text="${entry.key}" style="font-size:.9rem"></span>
+          <span class="badge badge-green" th:text="${entry.value} + ' RDV'"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patients triés par âge décroissant (Comparator) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Patients — tri par âge décroissant</span>
+        <span class="badge badge-gray" style="font-size:.72rem">Comparator</span>
+      </div>
+      <div th:if="${patientParAge.isEmpty()}" style="color:var(--text-muted);font-size:.9rem">Aucun patient.</div>
+      <div class="table-wrap" th:unless="${patientParAge.isEmpty()}">
+        <table>
+          <thead><tr><th>Nom</th><th>Âge</th><th>Pathologie</th></tr></thead>
+          <tbody>
+            <tr th:each="p : ${patientParAge}">
+              <td><a th:href="@{/patients/{id}(id=${p.id})}" th:text="${p.nomComplet}"></a></td>
+              <td th:text="${p.age} + ' ans'"></td>
+              <td>
+                <span th:if="${p.dossier != null and p.dossier.pathologie != null}"
+                      class="badge badge-amber" th:text="${p.dossier.pathologie}"></span>
+                <span th:unless="${p.dossier != null and p.dossier.pathologie != null}"
+                      style="color:var(--text-muted)">—</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Patients triés par nom (Comparable) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Patients — tri par nom (Comparable)</span>
+        <span class="badge badge-gray" style="font-size:.72rem">Collections.sort()</span>
+      </div>
+      <div th:if="${patientParNom.isEmpty()}" style="color:var(--text-muted);font-size:.9rem">Aucun patient.</div>
+      <div class="table-wrap" th:unless="${patientParNom.isEmpty()}">
+        <table>
+          <thead><tr><th>Nom complet</th><th>N° Sécu</th><th>Âge</th></tr></thead>
+          <tbody>
+            <tr th:each="p : ${patientParNom}">
+              <td><a th:href="@{/patients/{id}(id=${p.id})}" th:text="${p.nomComplet}"></a></td>
+              <td><code th:text="${p.numeroSecu}"></code></td>
+              <td th:text="${p.age} + ' ans'"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

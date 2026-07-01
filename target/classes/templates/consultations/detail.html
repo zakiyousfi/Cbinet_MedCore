@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/><title>Consultation — Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}" class="active">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+
+<div style="display:flex;gap:1rem;margin-bottom:1rem">
+  <a class="btn btn-primary" th:href="@{/consultations/{id}/ordonnance(id=${consultation.id})}">
+    + Ordonnance manuelle
+  </a>
+  <a class="btn btn-outline" th:href="@{/consultations/{id}/ai-suggest(id=${consultation.id})}">
+    🤖 IA Suggestion
+  </a>
+  <a class="btn btn-success" th:href="@{/consultations/{id}/certificat(id=${consultation.id})}">
+    📄 Certificat Absence
+  </a>
+</div>
+
+<main class="container">
+  <div th:if="${succes}" class="alert alert-succes" th:text="${succes}"></div>
+
+  <div class="page-header">
+    <h1>Consultation</h1>
+    <a class="btn btn-ghost" th:href="@{/consultations}">← Retour</a>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">Détails</span></div>
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="label">Patient</div>
+        <div class="value">
+          <a th:href="@{/patients/{id}(id=${consultation.rendezVous.patient.id})}"
+             th:text="${consultation.rendezVous.patient.nomComplet}"></a>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Médecin</div>
+        <div class="value" th:text="'Dr. ' + ${consultation.rendezVous.medecin.nomComplet}"></div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Date</div>
+        <div class="value" th:text="${#temporals.format(consultation.dateHeure,'dd/MM/yyyy HH:mm')}"></div>
+      </div>
+      <div class="detail-item" style="grid-column:1/-1">
+        <div class="label">Diagnostic</div>
+        <div class="value" th:text="${consultation.diagnostic}"></div>
+      </div>
+      <div class="detail-item" style="grid-column:1/-1" th:if="${consultation.notes}">
+        <div class="label">Notes</div>
+        <div class="value" th:text="${consultation.notes}"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ordonnance -->
+  <div class="card" th:if="${consultation.ordonnance != null}">
+    <div class="card-header">
+      <span class="card-title">Ordonnance émise</span>
+      <a class="btn btn-outline btn-sm"
+         th:href="@{/consultations/ordonnance/{id}(id=${consultation.ordonnance.id})}">Voir / Imprimer</a>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="label">Référence</div>
+        <div class="value"><code th:text="${consultation.ordonnance.id}"></code></div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Date</div>
+        <div class="value" th:text="${#temporals.format(consultation.ordonnance.datePrescription,'dd/MM/yyyy')}"></div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Médicaments</div>
+        <div class="value" th:text="${#lists.size(consultation.ordonnance.medicaments)} + ' prescrit(s)'"></div>
+      </div>
+    </div>
+  </div>
+
+  <div th:unless="${consultation.ordonnance != null}">
+    <div style="display:flex;gap:1rem;margin-bottom:1rem">
+      <a class="btn btn-primary" th:href="@{/consultations/{id}/ordonnance(id=${consultation.id})}">
+        + Émettre une ordonnance (manuel)
+      </a>
+      <a class="btn btn-outline" th:href="@{/consultations/{id}/ai-suggest(id=${consultation.id})}">
+        🤖 Suggestion IA
+      </a>
+    </div>
+  </div>
+
+  <div th:if="${consultation.ordonnance == null}">
+    <div style="background:var(--primary-50);border:1px solid var(--primary);border-radius:8px;padding:1rem;margin:1rem 0">
+      <strong>Aide IA:</strong> Utilisez l'assistant pour des suggestions automatiques basées sur symptômes.
+    </div>
+  </div>
+</main>
+</body>
+</html>

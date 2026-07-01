@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${pageTitle != null ? pageTitle + ' — Cabinet Médical' : 'Cabinet Médical'}">Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}"      th:classappend="${#strings.startsWith(#httpServletRequest.requestURI,'/patients')} ? 'active'">Patients</a>
+    <a th:href="@{/medecins}"      th:classappend="${#strings.startsWith(#httpServletRequest.requestURI,'/medecins')} ? 'active'">Médecins</a>
+    <a th:href="@{/agenda}"        th:classappend="${#strings.startsWith(#httpServletRequest.requestURI,'/agenda')} ? 'active'">Agenda</a>
+    <a th:href="@{/consultations}" th:classappend="${#strings.startsWith(#httpServletRequest.requestURI,'/consultations')} ? 'active'">Consultations</a>
+    <a th:href="@{/statistiques}"  th:classappend="${#strings.startsWith(#httpServletRequest.requestURI,'/statistiques')} ? 'active'">Statistiques</a>
+  </div>
+</nav>
+
+<main class="container">
+  <div th:if="${succes}" class="alert alert-succes" th:text="${succes}"></div>
+  <div th:if="${info}"   class="alert alert-info"   th:text="${info}"></div>
+  <div th:if="${erreur}" class="alert alert-erreur"  th:text="${erreur}"></div>
+  <th:block th:fragment="content"></th:block>
+</main>
+
+</body>
+</html>

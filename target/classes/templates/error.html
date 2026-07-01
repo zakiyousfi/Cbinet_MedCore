@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Erreur — Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="card" style="max-width:560px;margin:3rem auto;text-align:center">
+    <div style="font-size:3rem;margin-bottom:1rem">⚠️</div>
+    <h2 style="margin-bottom:.75rem;color:var(--danger)">Une erreur est survenue</h2>
+    <p style="color:var(--text-muted);margin-bottom:1.5rem" th:text="${erreur}">Erreur inconnue.</p>
+    <a class="btn btn-primary" th:href="@{/}">Retour au tableau de bord</a>
+  </div>
+</main>
+</body>
+</html>

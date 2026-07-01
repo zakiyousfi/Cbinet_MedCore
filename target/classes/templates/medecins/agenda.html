@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/><title th:text="'Agenda Dr. ' + ${medecin.nomComplet}">Agenda</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}">Patients</a>
+    <a th:href="@{/medecins}" class="active">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div class="page-header">
+    <h1>Agenda — Dr. <span th:text="${medecin.nomComplet}"></span></h1>
+    <a class="btn btn-ghost" th:href="@{/medecins}">← Retour</a>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">Rendez-vous confirmés</span></div>
+    <div th:if="${rdvs.isEmpty()}" style="color:var(--text-muted);padding:.5rem">Aucun rendez-vous.</div>
+    <div class="table-wrap" th:unless="${rdvs.isEmpty()}">
+      <table>
+        <thead><tr><th>Date / Heure</th><th>Patient</th><th>Motif</th><th>Priorité</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${rdvs}">
+            <td th:text="${#temporals.format(r.dateHeure,'dd/MM/yyyy HH:mm')}"></td>
+            <td><a th:href="@{/patients/{id}(id=${r.patient.id})}" th:text="${r.patient.nomComplet}"></a></td>
+            <td th:text="${r.motif}"></td>
+            <td th:text="${r.priorite}"></td>
+<td><span class="badge badge-green" th:text="${r.statutEnum.libelle}"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">Consultations réalisées</span></div>
+    <div th:if="${consultations.isEmpty()}" style="color:var(--text-muted);padding:.5rem">Aucune consultation.</div>
+    <div class="table-wrap" th:unless="${consultations.isEmpty()}">
+      <table>
+        <thead><tr><th>Date</th><th>Patient</th><th>Diagnostic</th><th>Ordonnance</th></tr></thead>
+        <tbody>
+          <tr th:each="c : ${consultations}">
+            <td th:text="${#temporals.format(c.dateHeure,'dd/MM/yyyy HH:mm')}"></td>
+            <td><a th:href="@{/patients/{id}(id=${c.rendezVous.patient.id})}"
+                   th:text="${c.rendezVous.patient.nomComplet}"></a></td>
+            <td th:text="${c.diagnostic}"></td>
+            <td>
+              <span th:if="${c.ordonnance != null}" class="badge badge-green">Émise</span>
+              <span th:unless="${c.ordonnance != null}" class="badge badge-gray">—</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

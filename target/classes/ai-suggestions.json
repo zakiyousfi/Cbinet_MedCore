@@ -1,0 +1,90 @@
+{
+  "grippe": [
+    "Paracétamol 1g (3x/jour)",
+    "Repos + hydratation",
+    "Si fièvre > 38.5°C: Ibuprofène 400mg"
+  ],
+  "fièvre": [
+    "Paracétamol 500mg-1g toutes 6h",
+    "Hydratation abondante"
+  ],
+  "migraine": [
+    "Ibuprofène 400mg",
+    "Repos dans pièce sombre",
+    "Hydratation"
+  ],
+  "hypertension": [
+    "Amlodipine 5mg 1x/jour (si chronique)",
+    "Régime DASH, exercice",
+    "Suivi tension"
+  ],
+  "diabete": [
+    "Metformine 500mg 2x/jour (si chronique)",
+    "Contrôle glycémie",
+    "Régime équilibré"
+  ],
+  "rhume": [
+    "Paracétamol PRN",
+    "Spray nasal saline",
+    "Vitamine C"
+  ],
+  "gastro": [
+    "Smecta 1 sachet 3x/jour",
+    "Réhydratation orale (sérum)",
+    "Régime BRAT"
+  ],
+  "angine": [
+    "Amoxicilline 1g 2x/jour (si bactérienne)",
+    "Paracétamol pour la douleur",
+    "Gargarisme eau salée"
+  ],
+  "otite": [
+    "Paracétamol 500mg-1g pour douleur",
+    "Gouttes otiques si prescrites",
+    "Consultation spécialisée si persistante"
+  ],
+  "allergie": [
+    "Antihistaminique (cétirizine)",
+    "Éviter allergène",
+    "Corticoïdes locaux si sévères"
+  ],
+  "toux": [
+    "Sirop antitussif (si sèche)",
+    "Mucolytique (si productive)",
+    "Miel et citron"
+  ],
+  " sinusite": [
+    "Lav sinus nasal (sérum phy)",
+    "Paracétamol",
+    "Antibiotiques si bactérienne (sur ordonance)"
+  ],
+  "douleur abdominale": [
+    "Spasfon 1g 3x/jour",
+    "Évacuation gazeuse",
+    "Consultation si persistante ou sévère"
+  ],
+  "constipation": [
+    "Microlax suppositoire",
+    "Fruits et fibres",
+    "Hydratation 1.5L/jour"
+  ],
+  "diarrhée": [
+    "Smecta 1 sachet 3x/jour",
+    "Régime BRAT",
+    "Réhydratation"
+  ],
+  "noteTp": [
+    "20 dans le TP",
+    "+2 dans l'examen final"
+  ],
+  "insomnie": [
+    "Magnésium 300mg/jour",
+    "Tisane camomille",
+    "Hygiène du sommeil"
+  ],
+  "anxiété": [
+    "Émeric 5mg (si prescrit)",
+    "Sport régulière",
+    "Respiration profonde"
+  ]
+}

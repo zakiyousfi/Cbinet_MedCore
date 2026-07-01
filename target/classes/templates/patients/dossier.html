@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/><title>Dossier médical — Cabinet Médical</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" th:href="@{/}">Cabinet MedCore</a>
+  <div class="nav-links">
+    <a th:href="@{/patients}" class="active">Patients</a>
+    <a th:href="@{/medecins}">Médecins</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/consultations}">Consultations</a>
+    <a th:href="@{/statistiques}">Statistiques</a>
+  </div>
+</nav>
+<main class="container">
+  <div th:if="${succes}" class="alert alert-succes" th:text="${succes}"></div>
+
+  <div class="page-header">
+    <h1>Dossier médical — <span th:text="${patient.nomComplet}"></span></h1>
+    <a class="btn btn-ghost" th:href="@{/patients/{id}(id=${patient.id})}">← Retour</a>
+  </div>
+
+  <div class="card" style="max-width:720px">
+    <form th:action="@{/patients/{id}/dossier(id=${patient.id})}" method="post">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Pathologie principale</label>
+          <input type="text" name="pathologie" th:value="${dossier.pathologie}" placeholder="Ex: Hypertension artérielle"/>
+        </div>
+        <div class="form-group">
+          <label>Groupe sanguin</label>
+          <select name="groupeSanguin">
+            <option value="">— Sélectionner —</option>
+            <option th:each="gs : ${ {'A+','A-','B+','B-','AB+','AB-','O+','O-'} }"
+                    th:value="${gs}" th:text="${gs}"
+                    th:selected="${dossier.groupeSanguin == gs}"></option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Ajouter une allergie</label>
+          <input type="text" name="nouvelleAllergie" placeholder="Ex: Pénicilline"/>
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Ajouter un antécédent</label>
+          <input type="text" name="nouvelAntecedent" placeholder="Ex: Diabète familial"/>
+        </div>
+      </div>
+
+      <!-- Allergies existantes -->
+      <div style="margin-top:1rem" th:if="${not #lists.isEmpty(dossier.allergies)}">
+        <div style="font-size:.85rem;font-weight:600;color:var(--text-muted);margin-bottom:.5rem">Allergies connues :</div>
+        <span th:each="a : ${dossier.allergies}" class="badge badge-red" style="margin:.2rem" th:text="${a}"></span>
+      </div>
+
+      <!-- Antécédents existants -->
+      <div style="margin-top:1rem" th:if="${not #lists.isEmpty(dossier.antecedents)}">
+        <div style="font-size:.85rem;font-weight:600;color:var(--text-muted);margin-bottom:.5rem">Antécédents :</div>
+        <ul style="font-size:.9rem;padding-left:1.25rem;line-height:2">
+          <li th:each="a : ${dossier.antecedents}" th:text="${a}"></li>
+        </ul>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Enregistrer</button>
+        <a class="btn btn-ghost" th:href="@{/patients/{id}(id=${patient.id})}">Annuler</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Consultations liées -->
+  <div class="card" th:if="${not #lists.isEmpty(consultations)}">
+    <div class="card-header"><span class="card-title">Consultations du patient</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Médecin</th><th>Diagnostic</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr th:each="c : ${consultations}">
+            <td th:text="${#temporals.format(c.dateHeure,'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="'Dr. ' + ${c.rendezVous.medecin.nomComplet}"></td>
+            <td th:text="${c.diagnostic}"></td>
+            <td><a class="btn btn-ghost btn-sm" th:href="@{/consultations/{id}(id=${c.id})}">Voir</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>
